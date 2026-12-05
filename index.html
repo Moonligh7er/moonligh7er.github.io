@@ -83,7 +83,7 @@
 
     .tagline {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--text-dim);
@@ -108,7 +108,7 @@
       display: inline-block;
       padding: 0.6rem 1.3rem;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       text-decoration: none;
@@ -141,10 +141,10 @@
   </style>
 </head>
 <body>
-  <canvas id="scene"></canvas>
-  <canvas id="output"></canvas>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="output" aria-hidden="true"></canvas>
 
-  <div class="overlay">
+  <main class="overlay">
     <div class="wrapper">
       <img src="https://moonligh7er.github.io/developer-site/moonlit-logo.svg" alt="Moonlit Social Labs" class="logo">
       <h1>Moonlit Social Labs</h1>
@@ -157,7 +157,7 @@
         <a href="https://moonligh7er.github.io/developer-site/connect.html">Connect</a>
       </div>
     </div>
-  </div>
+  </main>
 
 <script>
 const sceneCanvas = document.getElementById('scene');
@@ -779,11 +779,20 @@ function draw() {
     renderAsCode();
   }
 
-  requestAnimationFrame(draw);
+  // Reduced motion: draw one still frame and stop; resume if the setting is turned off.
+  if (!__REDUCE_MOTION.matches) requestAnimationFrame(draw);
 }
 
+const __REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 resize();
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => {
+  resize();
+  if (__REDUCE_MOTION.matches) draw(); // resizing clears the canvas, so redraw the still frame
+});
+if (__REDUCE_MOTION.addEventListener) {
+  __REDUCE_MOTION.addEventListener('change', () => { if (!__REDUCE_MOTION.matches) requestAnimationFrame(draw); });
+}
 draw();
 </script>
 </body>
