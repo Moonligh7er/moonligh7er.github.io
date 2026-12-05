@@ -86,7 +86,7 @@
       font-size: 0.75rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--text-secondary);
       margin-bottom: 1.5rem;
     }
 
@@ -135,6 +135,24 @@
       box-shadow: 0 0 24px rgba(0, 212, 170, 0.3), 0 0 48px rgba(139, 92, 246, 0.15);
     }
 
+    .a11y-note {
+      margin-top: 1.4rem;
+    }
+
+    .a11y-note a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .a11y-note a:hover,
+    .a11y-note a:focus-visible {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
     @media (max-width: 520px) {
       .wrapper { padding: 2rem 1.5rem; }
     }
@@ -156,6 +174,7 @@
         <a href="https://moonligh7er.github.io/developer-site/lab.html">Lab</a>
         <a href="https://moonligh7er.github.io/developer-site/connect.html">Connect</a>
       </div>
+      <div class="a11y-note"><a href="https://moonligh7er.github.io/developer-site/accessibility.html">Accessibility</a></div>
     </div>
   </main>
 
